@@ -508,7 +508,7 @@ function renderWheel(spin) {
   const wrap = $('#wheel-wrap');
   const wide = matchMedia('(min-width: 900px) and (min-aspect-ratio: 5/4)').matches;
   const avail = Math.min(wrap.clientWidth - 20, innerHeight * (wide ? .5 : .28), wide ? 440 : 380);
-  const size = Math.max(210, Math.floor(avail));
+  const size = Math.max(wide ? 210 : 180, Math.floor(avail));
   C = size / 2; R = C - 5;
   wheel.setAttribute('width', size); wheel.setAttribute('height', size);
   wheel.classList.toggle('pencil', !!S.pselect);
@@ -681,7 +681,7 @@ function setPreview(chars) {
   // keep long words clear of the Extras box on narrow screens
   const wide = matchMedia('(min-width: 900px) and (min-aspect-ratio: 5/4)').matches;
   const room = $('#say').clientWidth - 16;
-  preview.style.fontSize = chars.length ? Math.min(wide ? 46 : 40, room / (chars.length * .84)) + 'px' : '';
+  preview.style.fontSize = chars.length ? Math.min(wide ? 46 : 34, room / (chars.length * .84)) + 'px' : '';
 }
 function clearPreview() { previewWord = ''; preview.replaceChildren(); preview.classList.remove('wrong', 'gone'); preview.style.opacity = ''; }
 // wrong word: a pencil scrawls it out, then it drops away
