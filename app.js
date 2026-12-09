@@ -507,7 +507,7 @@ let stroke = [], marks = [];          // pencil mode: the real path of the finge
 function renderWheel(spin) {
   const wrap = $('#wheel-wrap');
   const wide = matchMedia('(min-width: 900px) and (min-aspect-ratio: 5/4)').matches;
-  const avail = Math.min(wrap.clientWidth - 20, innerHeight * (wide ? .5 : .33), wide ? 440 : 380);
+  const avail = Math.min(wrap.clientWidth - 20, innerHeight * (wide ? .5 : .28), wide ? 440 : 380);
   const size = Math.max(210, Math.floor(avail));
   C = size / 2; R = C - 5;
   wheel.setAttribute('width', size); wheel.setAttribute('height', size);

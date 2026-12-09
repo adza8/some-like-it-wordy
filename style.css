@@ -186,6 +186,14 @@ header { display: flex; align-items: center; justify-content: space-between; gap
 .wordchips .none { font-size: 16px; }
 
 /* laptops and tablets on their side: grid on the left, letters on the right */
+/* phones and other narrow screens (everything that isn't the laptop layout): give the grid more room */
+@media not all and (min-width: 900px) and (min-aspect-ratio: 5/4) {
+  #board-wrap { padding: calc(var(--gap) * .5) 0; }
+  #say { height: 64px; }
+}
+@media (max-width: 520px) {
+  .choices.row { grid-template-columns: minmax(0, 1fr); }   /* difficulty: one per row, like the styles */
+}
 @media (min-width: 900px) and (min-aspect-ratio: 5/4) {
   #app {
     max-width: 1240px; column-gap: clamp(30px, 5vw, 80px);

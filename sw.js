@@ -1,6 +1,6 @@
 // Offline support: app shell cached on install, puzzle data cached as it's used.
 // Bump VERSION whenever you change any file, so phones pick up the update.
-const VERSION = 'wordy-29';
+const VERSION = 'wordy-30';
 const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'chalkboard.jpg', 'manifest.webmanifest',
   'fonts/GeistSerifVF.woff2', 'fonts/heros-regular.woff2', 'fonts/heros-bold.woff2',
   'data/valid.txt', 'data/archaic.txt', 'data/amer.json', 'icons/icon-192.png'];
