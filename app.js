@@ -686,6 +686,7 @@ function setPreview(chars) {
   for (let i = preview.children.length; i < chars.length; i++) { const s = document.createElement('span'); s.textContent = chars[i]; s.dataset.tboil = ''; preview.appendChild(s); setTextBoil(s); }
   previewWord = w;
   preview.style.opacity = '';
+  if (chars.length && !WIDE_Q.matches && $('#toast').children.length) toast('');   // a new word clears the old message on phones
   // keep long words clear of the Extras box on narrow screens
   const wide = matchMedia('(min-width: 900px) and (min-aspect-ratio: 5/4)').matches;
   const room = $('#say').clientWidth - 16;
@@ -709,8 +710,17 @@ let toastTimer = 0;
 function toast(t, ms = 2600) {
   const n = $('#toast'); n.replaceChildren(); clearTimeout(toastTimer);
   if (!t) return;
-  const s = document.createElement('span'); s.textContent = t; n.appendChild(s);
-  toastTimer = setTimeout(() => n.replaceChildren(), ms);
+  const show = () => {
+    const s = document.createElement('span'); s.textContent = t; n.appendChild(s);
+    toastTimer = setTimeout(() => n.replaceChildren(), ms);
+  };
+  // on phones the message and the word share one slim band: wait for the word to be crossed out
+  // and gone first. If they've already started a new word by then, the message is dropped.
+  if (!WIDE_Q.matches && preview.children.length) {
+    const t0 = Date.now();
+    const wait = () => { if (!preview.children.length) show(); else if (Date.now() - t0 < 1500) toastTimer = setTimeout(wait, 40); };
+    toastTimer = setTimeout(wait, 40);
+  } else show();
 }
 
 /* ------------------------------------------------------------ playing */
