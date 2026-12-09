@@ -507,8 +507,8 @@ let stroke = [], marks = [];          // pencil mode: the real path of the finge
 function renderWheel(spin) {
   const wrap = $('#wheel-wrap');
   const wide = matchMedia('(min-width: 900px) and (min-aspect-ratio: 5/4)').matches;
-  const avail = Math.min(wrap.clientWidth - 20, innerHeight * (wide ? .5 : .28), wide ? 440 : 380);
-  const size = Math.max(wide ? 210 : 180, Math.floor(avail));
+  const avail = Math.min(wrap.clientWidth - 20, innerHeight * (wide ? .5 : .33), wide ? 440 : 300);
+  const size = Math.max(wide ? 210 : 190, Math.floor(avail));
   C = size / 2; R = C - 5;
   wheel.setAttribute('width', size); wheel.setAttribute('height', size);
   wheel.classList.toggle('pencil', !!S.pselect);
@@ -523,7 +523,7 @@ function renderWheel(spin) {
     const g = el('g', { class: 'node' }, wheel);
     boiling(el('path', { class: 'halo' }, g), s => roughClosed(baseCircle(x, y, nr), ampFor(nr * 2), s));
     boiling(el('path', { class: 'disc', pathLength: 1 }, g), s => roughClosed(baseCircle(x, y, nr), ampFor(nr * 2), s));
-    const t = el('text', { x, y: y + nr * .05, 'font-size': Math.round(nr * 1.32), 'data-tboil': '' }, el('g', { class: 'lt' }, g));
+    const t = el('text', { x, y: y + nr * .05, 'font-size': Math.round(nr * (wide ? 1.32 : 1.5)), 'data-tboil': '' }, el('g', { class: 'lt' }, g));
     t.textContent = ch.toUpperCase(); setTextBoil(t);
     return { ch, x, y, r: nr, g };
   });
@@ -681,7 +681,7 @@ function setPreview(chars) {
   // keep long words clear of the Extras box on narrow screens
   const wide = matchMedia('(min-width: 900px) and (min-aspect-ratio: 5/4)').matches;
   const room = $('#say').clientWidth - 16;
-  preview.style.fontSize = chars.length ? Math.min(wide ? 46 : 34, room / (chars.length * .84)) + 'px' : '';
+  preview.style.fontSize = chars.length ? Math.min(wide ? 46 : 32, room / (chars.length * .84)) + 'px' : '';
 }
 function clearPreview() { previewWord = ''; preview.replaceChildren(); preview.classList.remove('wrong', 'gone'); preview.style.opacity = ''; }
 // wrong word: a pencil scrawls it out, then it drops away
