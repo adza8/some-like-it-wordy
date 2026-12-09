@@ -30,9 +30,9 @@ const cache = {};
 const fetchJSON = u => cache[u] || (cache[u] = fetch(u).then(r => { if (!r.ok) throw new Error(u); return r.json(); }));
 const fetchList = u => cache[u] || (cache[u] = fetch(u).then(r => r.text()).then(t => new Set(t.split('\n').filter(Boolean))));
 const pool = (st, d) => fetchJSON(`data/pool_${st}${d}.json`);
-let VALID = new Set(), ARCH = new Set(), AMER = {};
+let VALID = new Set(), ARCH = new Set(), AMER = {}, FORMS = {};
 async function loadWords() {
-  [VALID, ARCH, AMER] = await Promise.all([fetchList('data/valid.txt'), fetchList('data/archaic.txt'), fetchJSON('data/amer.json')]);
+  [VALID, ARCH, AMER, FORMS] = await Promise.all([fetchList('data/valid.txt'), fetchList('data/archaic.txt'), fetchJSON('data/amer.json'), fetchJSON('data/forms.json').catch(() => ({}))]);
 }
 async function lookup(w) {
   const a = await fetchJSON('data/defs.json');
@@ -746,11 +746,15 @@ function lev1(a, b) {                       // are a and b at most one edit apar
 // "close" only when it's genuinely the same word nearly found: a near-miss spelling of a
 // word still to find (four letters or more, same first letter), or a real word whose
 // longer form is still hidden (rent → rented). Not merely a similar-looking different word.
+// real = true: is there an unfound grid word that's genuinely a longer form of this one
+// (nurse -> nursed, heal -> healer, rapid -> rapidly)? Look-alikes such as bar -> barked or
+// gravel -> gravely don't count. The pairs come from data/forms.json (built by tools/forms.py).
+// real = false: is a wrong guess one letter off an unfound grid word?
 function closeTo(g, real) {
   return P.w.some((t, i) => {
     const w = t[0];
     if (solved.has(i) || w === g) return false;
-    if (real) return w.startsWith(g) && w.length - g.length <= 3 && w.length > g.length;
+    if (real) return (FORMS[w] || []).includes(g);
     return g.length >= 4 && g[0] === w[0] && lev1(g, w);
   });
 }

@@ -42,9 +42,10 @@ It's plain HTML, CSS and JavaScript, with no build step. Browsers won't load the
 | `data/valid.txt`, `archaic.txt` | Words accepted as extras; the archaic ones only count in Shakespeare |
 | `data/defs.json`, `defs-extra.json` | Meanings for grid words and extras |
 | `data/amer.json` | American spellings and their British twins |
+| `data/forms.json` | Which grid words are longer forms of shorter ones (*nursed* of *nurse*), for the "longer form is hidden" hint |
 | `tools/` | The Python that built all of the above |
 
-To rebuild the data: `fetch.py` → `corpus.py` → `build_words.py` → `gen.py <H|D|S> <1|2|3>` for each pool → `defs.py`. `build_words.py` wants word lists exported from [SCOWL](https://github.com/en-wl/wordlist).
+To rebuild the data: `fetch.py` → `corpus.py` → `build_words.py` → `gen.py <H|D|S> <1|2|3>` for each pool → `defs.py` → `forms.py`. `build_words.py` wants word lists exported from [SCOWL](https://github.com/en-wl/wordlist).
 
 ## Credits
 
