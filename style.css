@@ -188,8 +188,13 @@ header { display: flex; align-items: center; justify-content: space-between; gap
 /* laptops and tablets on their side: grid on the left, letters on the right */
 /* phones and other narrow screens (everything that isn't the laptop layout): give the grid more room */
 @media not all and (min-width: 900px) and (min-aspect-ratio: 5/4) {
+  :root { --pad: clamp(22px, 6.4vw, 30px); }                        /* a touch more room at the sides */
+  #app { padding-top: calc(var(--gap) * 1.4 + env(safe-area-inset-top, 0px)); padding-bottom: calc(var(--gap) * 1.4 + env(safe-area-inset-bottom, 0px)); }
   #board-wrap { padding: calc(var(--gap) * .5) 0; }
   #say { height: 64px; }
+  /* windows: closer to the screen edge, less dead space inside, so the content gets the width */
+  .card { width: calc(100% - 20px); }
+  .card-body { max-height: calc(100dvh - 76px); padding: 16px 12px 14px; }
 }
 @media (max-width: 520px) {
   .choices.row { grid-template-columns: minmax(0, 1fr); }   /* difficulty: one per row, like the styles */
