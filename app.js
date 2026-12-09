@@ -707,12 +707,20 @@ function wrongWord() {
 }
 function fadePreview() { preview.classList.add('gone'); setTimeout(() => { if (!dragging && preview.classList.contains('gone')) clearPreview(); }, 300); }
 let toastTimer = 0;
+// a message leaves the way it came in, played backwards: it sinks a little and fades
+function hideToast() {
+  [...$('#toast').children].forEach(s => {
+    if (s._leaving) return; s._leaving = true;
+    s.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateY(5px)', opacity: 0 }], { duration: 220, easing: 'ease-in', fill: 'forwards' }).onfinish = () => s.remove();
+  });
+}
 function toast(t, ms = 2600) {
-  const n = $('#toast'); n.replaceChildren(); clearTimeout(toastTimer);
-  if (!t) return;
+  const n = $('#toast'); clearTimeout(toastTimer);
+  if (!t) { hideToast(); return; }
+  n.replaceChildren();                                      // a new message replaces the old one at once
   const show = () => {
     const s = document.createElement('span'); s.textContent = t; n.appendChild(s);
-    toastTimer = setTimeout(() => n.replaceChildren(), ms);
+    toastTimer = setTimeout(hideToast, ms);
   };
   // on phones the message and the word share one slim band: wait for the word to be crossed out
   // and gone first. If they've already started a new word by then, the message is dropped.
