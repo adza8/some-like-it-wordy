@@ -200,10 +200,17 @@ header { display: flex; align-items: center; justify-content: space-between; gap
   #say { height: clamp(42px, 6vh, 52px); padding: 0; place-items: center; }
   #preview { height: 42px; font-size: 32px; }
   #toast { top: 50%; transform: translateY(-50%); }
-  #tools { margin-top: var(--mgap); }
-  .btn-box.round { width: 50px; height: 50px; }
-  .extras { padding: 7px 18px 8px; }
-  .extras #ex-count { font-size: 30px; }
+  /* the three round buttons sit in the wheel's corners instead of a row of their own:
+     extras top left (just the count), shuffle bottom left, hint bottom right */
+  #wheel-wrap { grid-row: 5; grid-column: 1; }
+  #tools { grid-row: 5; grid-column: 1; position: relative; margin: 0; pointer-events: none; z-index: 2; }
+  #tools > button { position: absolute; pointer-events: auto; }
+  .btn-box.round, #tools .extras { width: 50px; height: 50px; }
+  #btn-shuffle { left: 0; bottom: 0; }
+  #btn-hint { right: 0; bottom: 0; }
+  #tools .extras { left: 0; top: 0; padding: 0; display: grid; place-items: center; }
+  #tools .extras .ex-label { display: none; }
+  #tools .extras #ex-count { font-size: 27px; line-height: 1; }
   /* windows: closer to the screen edge so the content gets the width */
   .card { width: calc(100% - 20px); }
   .card-body { max-height: calc(100dvh - 76px); padding: 16px 12px 14px; }

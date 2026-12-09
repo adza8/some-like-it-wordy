@@ -313,6 +313,14 @@ function setOn(node, on) {
 }
 const ro = new ResizeObserver(es => es.forEach(e => boxify(e.target)));
 const cardRO = new ResizeObserver(es => es.forEach(e => frameCard(e.target.closest('.card'))));
+// on phones the extras button is a round counter in the wheel's corner; on the laptop, the labelled box
+const WIDE_Q = matchMedia('(min-width: 900px) and (min-aspect-ratio: 5/4)');
+function extrasShape() {
+  const b = $('#btn-extras'), want = WIDE_Q.matches ? 'rect' : 'circle';
+  if (b.dataset.box === want) return;
+  b.dataset.box = want; const svg = b.querySelector(':scope > svg.bx'); if (svg) svg._w = 0; boxify(b);
+}
+WIDE_Q.addEventListener('change', extrasShape);
 function boxAll(root = document) { root.querySelectorAll('[data-box]').forEach(n => { boxify(n); ro.observe(n); }); }
 
 // hand-drawn icons (24-unit boxes), boiled like everything else
@@ -507,7 +515,7 @@ let stroke = [], marks = [];          // pencil mode: the real path of the finge
 function renderWheel(spin) {
   const wrap = $('#wheel-wrap');
   const wide = matchMedia('(min-width: 900px) and (min-aspect-ratio: 5/4)').matches;
-  const avail = Math.min(wrap.clientWidth - 20, innerHeight * (wide ? .5 : .33), wide ? 440 : 300);
+  const avail = Math.min(wrap.clientWidth - 20, innerHeight * (wide ? .5 : .38), wide ? 440 : 330);
   const size = Math.max(wide ? 210 : 190, Math.floor(avail));
   C = size / 2; R = C - 5;
   wheel.setAttribute('width', size); wheel.setAttribute('height', size);
@@ -1021,7 +1029,7 @@ addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if 
   $$('.card-body').forEach(b => cardRO.observe(b));
   await document.fonts.ready.catch(() => {});
   $$('[data-tboil]').forEach(setTextBoil);
-  boxAll(); drawRule();
+  extrasShape(); boxAll(); drawRule();
   if (location.protocol === 'file:') { toast('Browsers won’t load the puzzles from a double-clicked file. Run “Play on this computer.bat” instead.', 600000); return; }
   try {
     await loadWords();
