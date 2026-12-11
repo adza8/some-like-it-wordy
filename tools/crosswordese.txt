@@ -1,0 +1,11 @@
+# words that are technically real but feel like crossword filler: never placed in a grid
+# (they still count as extras if someone finds them). Plurals of these are barred too.
+# letter names, abbreviations, odd short forms
+aah alb alt bap bey biz bod cay deb dag eff ell ens erg eta fab gib haj hep hod hoy lav lox mem mot mus nth nus obi ohs ova pap pis pix poi pud rem rho sen sop sot sou tau tee tod tog tum tun ump vac waw wiz yip zig zed kip gad haw maw mew pax lux lam
+amps ahem baht bani byte camo capo cert ciao choc cred exec frat giro hypo isms limo lino lilo maxi midi mojo narc ohms rads revs secs ting trad typo vino zeta iota heth rial
+# niche nature and specialist terms
+lac lea lei roe gar tor rhea dace acyl agar ambo arum axon barm bast bitt bock bola bole boll burl caul chaw chou clew coho coif conn dyad eyas exon faro fess fils gage geld gelt gens ghat gimp hame ilia keno kern kibe kohl kola loci luff marl masa mils milt pica peen quin rill sima surd saki scud scut seel shad shim shiv souk tali taxa tine vara vela viol wadi wale whin whop wold wort tods
+# short words that read as padding
+tat dit dun gan neb ful err rue tats duns errs rues roes leas tees debs gees
+# crude
+barf cums doxy lech poof pees peed toke snot pus farts bums booger phlegm

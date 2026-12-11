@@ -151,6 +151,7 @@ header { display: flex; align-items: center; justify-content: space-between; gap
 .card-title { font-family: var(--serif); font-weight: 400; font-size: 38px; margin: 2px 0 16px; line-height: 1; }
 .fin { font-family: var(--serif); font-weight: 400; font-size: 96px; margin: 8px 0 6px; line-height: 1; }
 .group { margin: 22px 0; }
+.ver { margin: 18px 0 0; text-align: center; font: 11px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; }
 .label { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 11px; }
 .label.sec { margin: 22px 0 0; }
 .choices { display: grid; gap: 12px; }

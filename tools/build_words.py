@@ -12,9 +12,15 @@ for w in b70|arch:
     if not 3<=len(w)<=7 or w in block: continue
     m,d,s=Z(w,'en'),cz('dickens',w),cz('shakespeare',w)
     W[w]=dict(m=round(m,2),d=round(d,2),s=round(s,2))
-def core(w,x):   return w in b60 and w not in arch and x['m']>=2.3
-def lit(w,x):    return w not in arch and x['d']>=3.1 and x['m']>=1.8 and (not core(w,x) or x['d']-x['m']>=0.6)
-def bard(w,x):   return (w in arch and x['s']>=4.0) or (w not in arch and x['s']>=3.9 and x['m']>=1.8 and (not core(w,x) or x['s']-x['m']>=0.8))
+# learned-age ratings (Kuperman et al.): a word nearly everyone knows counts as everyday even if
+# the common-word list missed it (gnash, align)
+AO=json.load(open('aoa.json'))
+def known(w):
+    a=AO.get(w); return bool(a) and a['known']>=0.9 and a['aoa']<=13
+def core(w,x):   return w not in arch and ((w in b60 and x['m']>=2.3) or (known(w) and x['m']>=1.8))
+# period words: well used in the books and noticeably more than today (sidle, prate)
+def lit(w,x):    return w not in arch and x['d']>=2.6 and x['m']>=1.5 and (not core(w,x) or x['d']-x['m']>=0.6)
+def bard(w,x):   return (w in arch and x['s']>=3.6) or (w not in arch and x['s']>=3.4 and x['m']>=1.5 and (not core(w,x) or x['s']-x['m']>=0.8))
 tiers={}
 for w,x in W.items():
     t=[]

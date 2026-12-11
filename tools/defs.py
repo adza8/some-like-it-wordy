@@ -64,9 +64,18 @@ def clean(t):
 def define(w):
     if w in FN: return dict(d=[FN[w]])
     if w in ARCH: return dict(d=[ARCH[w]])
-    ss=wn.synsets(w)
-    if not ss: return None
     lem=wn.morphy(w) or w
+    # skip senses where the word is a proper name (Hart the playwright, Mason the town),
+    # so hart is a male deer and mason someone who works with stone
+    def proper(s):
+        ls=[l.name() for l in s.lemmas() if l.name().lower() in (w,lem)]
+        return bool(ls) and all(n[0].isupper() for n in ls)
+    every=wn.synsets(w)
+    ss=[s for s in every if not proper(s)]
+    # words that only exist capitalised (cognac, druid, pharaoh) keep those senses,
+    # but never a specific person or place
+    if not ss: ss=[s for s in every if not s.instance_hypernyms()]
+    if not ss: return None
     if lem!=w and len(lem)<3: return None
     def cnt(s): return sum(l.count() for l in s.lemmas() if l.name().lower() in (w,lem))
     ranked=sorted(enumerate(ss), key=lambda t:(-cnt(t[1]), bool(re.match(r'^\(', t[1].definition())), t[0]))

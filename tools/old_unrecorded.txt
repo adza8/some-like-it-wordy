@@ -1,0 +1,21 @@
+# old words (in use well before 1850) that the 46 Victorian novels just happen never to use,
+# so the anachronism check would wrongly keep them out of Dickens grids
+align abysmal alkali amalgam aorta archaic arcane archive aria armada armpit artiste atoll azalea
+banal banjo baptist baroque basalt bastion bedrock bedouin beige bigot binary bison bitumen botanic bowel brash brisket
+caliph canyon caribou cereal cheetah chore chute clam clamp cleaver cleric clinic clutter cobalt cobra coconut colon
+commute convene corral cortex cosmic cossack coven coyote crepe cube cuisine cult cusp cyst cyclone
+decimal deflect delete delta derrick dilute dinghy dredge duct dune echelon elector emery equate erode erosion erupt
+estuary ethic ethnic evict excerpt fanfare faucet fascia feral fiesta fjord fluke focal forearm galore gambit genera
+geyser gibbon grail grid guild gypsum habitat haddock harpoon hectare helix hernia hexagon holster hone hospice hub
+hygiene ignite ilk immune impasse inferno inject kaiser kelp khaki khan kinetic kosher lagoon laird larva lexical
+linear litre liturgy llama lumbar macabre machete magma mammal mango mantra mayhem median medusa mesa milieu mime mink
+molar monsoon moose morale moray morgue motif mulch mustang negate nickel nominee nuance oceanic octagon optimum ovary
+ovation oxide padre paisley paladin papacy papal papaya parity parse pastel patio peanut pecan peek pelvic penguin
+pennant pharaoh phobia piccolo placebo plaza podium polo pontiff possum postal potash pottery pretzel primacy
+propel pueblo pundit puree python quince quintet quorum radial radiate ranch rancher ratchet redwood reprise revue
+rhino rodent rodeo roster rune rupee safari saga sahib salami samurai savanna savoy seine seminal seminar septic serum
+shack shah shale shaman sheikh shogun shunt sienna siphon slag slogan slot slump slurry smudge snag snob snuggle
+sodium soluble sorghum spatula spew spook spore sprint squid stadium stance stomp stub stunt stutter suffix
+swami swap swat tactic tango tarot taxa teal terrain thane thermal thorax thug tibia tong tonne torque torsion
+tote totem toxic tracer trauma trek triad trilogy trivia trolley truffle tsar tuba tundra tusk unify utopia
+vector visa vitriol volt waffle weld welt whack wiggle wobble yak yam zebra

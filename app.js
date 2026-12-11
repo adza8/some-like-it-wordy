@@ -389,7 +389,9 @@ async function startPuzzle(st, d, idx, restore) {
   if (idx < 0 || idx >= list.length) { toast(`There’s no puzzle ${pidOf(st, d, idx)}. They go up to ${pidOf(st, d, list.length - 1)}.`); return false; }
   P = list[idx]; PID = pidOf(st, d, idx);
   S.style = st; S.diff = d;
-  if (restore && restore.id === PID) { solved = new Set(restore.solved || []); revealed = new Set(restore.revealed || []); extras = restore.extras || []; }
+  // progress only comes back if it's for this exact puzzle (the puzzles were once regenerated,
+  // so an old save under the same number may belong to a different grid)
+  if (restore && restore.id === PID && restore.l === P.l && restore.n === P.w.length) { solved = new Set(restore.solved || []); revealed = new Set(restore.revealed || []); extras = restore.extras || []; }
   else { solved = new Set(); revealed = new Set(); extras = []; }
   hintMode = false; busy = false;
   order = shuffled([...P.l]);
@@ -398,7 +400,7 @@ async function startPuzzle(st, d, idx, restore) {
   renderAll();
   return true;
 }
-function saveCur() { S.cur = { id: PID, solved: [...solved], revealed: [...revealed], extras }; store.save(); }
+function saveCur() { S.cur = { id: PID, l: P.l, n: P.w.length, solved: [...solved], revealed: [...revealed], extras }; store.save(); }
 function shuffled(a) { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; }
 
 /* ------------------------------------------------------------ board */
@@ -1064,5 +1066,9 @@ addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if 
     toast('Couldn’t load the puzzles. Check your connection and refresh.', 10000);
   }
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+  // version tag at the foot of Settings, read from sw.js so the two never disagree
+  fetch('sw.js', { cache: 'no-store' }).then(r => r.text()).then(t => {
+    const m = t.match(/VERSION\s*=\s*'([^']+)'/); if (m) $('#ver').textContent = m[1].replace('wordy-', 'Version ');
+  }).catch(() => {});
 })();
 })();
